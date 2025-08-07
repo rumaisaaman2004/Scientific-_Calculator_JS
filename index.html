@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Calculator</title>
+  <style>
+    input, button {margin: 5px; padding:10px;}
+    #output {margin-top:10px; font-weight: bold;}
+  </style>
+</head>
+
+<body>
+  <h2>Calculator</h2>
+  
+  <input type="text" id="expression-input" placeholder="Type expression here">
+ 
+  <div class="buttons">   
+    <button data-value="1">1</button>
+    <button data-value="2">2</button>
+    <button data-value="3">3</button>
+    <button data-value="4">4</button>
+    <button data-value="5">5</button>
+    <button data-value="6">6</button>
+    <button data-value="7">7</button>
+    <button data-value="8">8</button>
+    <button data-value="9">9</button>
+    <button data-value="0">0</button>
+    <button data-value="-">-</button>
+    <button data-value="+">+</button>
+    <button data-value="^">^</button>
+    <button data-value="*">*</button>
+    <button data-value="/">/</button>
+    <button data-value=".">.</button>
+    <button data-value="sqrt(">√</button>
+    <button data-value="sin(">sin</button>
+    <button data-value="cos(">cos</button>
+    <button data-value="tan(">tan</button>
+    <button data-value=")">)</button>
+    <button data-value="("> ( </button>
+    
+  </div>
+
+  <button id="clear">Clear</button>
+  <button id="calculate">Calculate</button>
+  <div id="output">Display the Result :</div>
+
+  <script>
+    
+    const input = document.getElementById("expression-input");
+    const output = document.getElementById("output");
+    const buttons = document.querySelectorAll("button[data-value]");
+    const clearBtn = document.getElementById("clear");
+    const calculateBtn = document.getElementById("calculate");
+
+    
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        input.value += button.getAttribute("data-value");
+      });
+    });
+
+    
+    clearBtn.addEventListener("click", () => {
+      input.value = "";
+      output.textContent = "Display the Result :";
+    });
+
+    
+    calculateBtn.addEventListener("click", () => {
+      try {
+        
+        let expr = input.value.trim();
+
+        
+        expr = expr.replace(/sqrt\(/, "Math.sqrt(");
+        expr = expr.replace(/sin\(/, "Math.sin(");
+        expr = expr.replace(/cos\(/, "Math.cos(");
+        expr = expr.replace(/tan\(/, "Math.tan(");
+      
+        let result = eval(expr);
+
+        if (!isFinite(result)) {
+          output.textContent = "Math Error";
+        } else {
+          output.textContent = "Display the Result : " + result.toFixed(4);
+        }
+      } catch (e) {
+        output.textContent = "Invalid Expression";
+      }
+    });
+  </script>
+</body>
+</html>
+
+
